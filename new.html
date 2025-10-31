@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      rel="stylesheet"
+    />
+    <title>Uptodd - Assignment</title>
+    <style>
+      button {
+        cursor: pointer;
+        font-family: "DM Sans", sans-serif;
+        font-style: normal;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+      }
+      * {
+        font-family: "DM Sans", sans-serif;
+        font-style: normal;
+      }
+      html,
+      body {
+        width: auto;
+        height: auto;
+        margin: 0;
+      }
+      :root {
+        --headerH: 5.5rem;
+        --heroH: 8rem;
+        --ethic-img: 20rem;
+      }
+      header {
+        width: 100%;
+        height: 6rem;
+        display: flex;
+      }
+      .logo {
+        margin-right: auto;
+        display: block;
+        height: var(--headerH);
+        width: fit-content;
+      }
+      .logo-img {
+        padding: 1.5rem 0 0 3.5rem;
+        height: calc(var(--headerH) - 2rem);
+      }
+      .navs {
+        gap: 1rem;
+        display: flex;
+        margin-right: 3rem;
+      }
+      .buttonNav {
+        background-color: transparent;
+        color: rgb(16, 16, 16);
+        border: 0;
+        cursor: pointer;
+        font-size: 1rem;
+        margin: auto 0 auto 0;
+        font-weight: 500;
+        padding: 0.5rem;
+        font-family: "DM Sans", sans-serif;
+      }
+      .activeNav {
+        color: #ff3f4e;
+        font-weight: 700;
+      }
+      .bookBtn {
+        padding: 0.9rem;
+        margin: auto 3rem auto 0;
+        background-color: #ff5766;
+        color: white;
+        border: 0;
+        border-radius: 0.5rem;
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+      .hero {
+        width: 100%;
+        background-color: #5a40c4;
+        height: fit-content;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .title {
+        color: white;
+        margin: calc(var(--heroH) / 2) auto 0 auto;
+        display: flex;
+        flex-direction: column;
+      }
+      .hero-title {
+        color: white;
+        margin: auto;
+        font-size: 2.5rem;
+      }
+      .hero-title-sub {
+        margin: auto;
+        font-weight: 400;
+      }
+      .hero-subText {
+        margin: auto;
+        font-weight: 400;
+      }
+      .videos {
+        display: flex;
+        height: fit-content;
+        margin: 3rem auto 1rem auto;
+        gap: 2rem;
+      }
+      .videoSection {
+        border-radius: 1rem;
+        background-color: white;
+        box-shadow: #7654ff 10px;
+        width: fit-content;
+        display: flex;
+        padding: 1rem;
+        flex-direction: column;
+      }
+      .thumbnail {
+        height: calc(calc(var(--heroH)) * 1.7);
+        width: calc(calc(var(--heroH) - 3) * 1.7);
+        border-radius: 5px;
+      }
+      .videoTitle {
+        width: calc(calc(var(--heroH)) * 1.7);
+        color: #002863;
+        font-weight: 700;
+        font-size: large;
+      }
+      .see-all {
+        border: 1px solid white;
+        background: transparent;
+        color: white;
+        width: fit-content;
+        padding: 0.9rem;
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin: auto;
+        border-radius: 5px;
+        margin-bottom: 1.5rem;
+      }
+      main {
+        height: 100%;
+        margin-top: 3rem;
+        display: flex;
+        flex-direction: column;
+      }
+      .hero-section {
+        display: flex;
+        flex-direction: column;
+        gap: 1.6rem;
+      }
+      .heading .heading1 {
+        font-size: 10rem;
+      }
+      .main-title {
+        display: flex;
+        flex-direction: column;
+      }
+      .bold-subText {
+        font-weight: 600;
+      }
+      .dark-blue {
+        color: #002863;
+      }
+      .ethics {
+        display: flex;
+        flex-direction: row;
+        color: #002863;
+        margin-top: 2rem;
+      }
+      .all-ethics {
+        display: flex;
+        flex-direction: column;
+        width: 40%;
+        gap: 0.7rem;
+        margin-left: 10rem;
+      }
+      .ethic-1 {
+        border-radius: 1rem;
+        height: fit-content;
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        padding-bottom: 1.2rem;
+      }
+      .border-ethic {
+        border: 1px solid #5a40c4;
+      }
+      .no-border-ethic {
+        border: 1px solid #d9d9d9;
+      }
+      .ethics * {
+        padding: 0.1rem;
+        flex-direction: column;
+      }
+      .grid-ethics {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+        margin-left: 4rem;
+      }
+      .grid-ethics * {
+        margin: 0 0 0.5rem 0;
+        font-weight: 500;
+      }
+      .ethic-1 .head {
+        font-size: 1.3rem;
+        font-weight: 500;
+        margin-left: 2.5rem;
+      }
+      .ethic-img {
+        height: var(--ethic-img);
+        width: var(--ethic-img);
+        border: 1rem solid #b5ddffb2;
+        border-radius: 1.5rem;
+        margin-left: 14rem;
+        margin-top: 4rem;
+      }
+      .ethic-img img {
+        margin: auto;
+        height: var(--ethic-img);
+        width: var(--ethic-img);
+      }
+      .big-font {
+        font-size: 1.3rem;
+      }
+      .explore {
+        color: #002863;
+        width: 100%;
+        margin: 2rem 0 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .explore .bookBtn {
+        width: fit-content;
+      }
+      .align-middle {
+        margin: auto;
+        text-align: center;
+      }
+      .align-left {
+        margin: 1rem auto 0 0;
+      }
+      .footer {
+        margin: 1.5rem 0 0 0;
+        height: auto;
+        background-color: #5a40c4;
+        padding: 1.5rem;
+        color: white;
+      }
+      .footer-hero {
+        margin: 0 4rem 0 4rem;
+      }
+      .flex-row {
+        display: flex;
+        flex-direction: row;
+        gap: 3rem;
+      }
+      .subText-font {
+        font-weight: 700;
+        font-size: 2rem;
+      }
+      .btn-auto-w {
+        width: fit-content;
+        white-space: nowrap;
+      }
+      .flex-column {
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Mobile Menu Styles */
+      .mobile-menu-toggle {
+        display: none;
+        background: transparent;
+        border: none;
+        color: #002863;
+        font-size: 1.5rem;
+        cursor: pointer;
+        margin: auto 1rem auto 0;
+        padding: 0.5rem;
+      }
+
+      .mobile-nav {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background-color: rgba(255, 255, 255, 0.98);
+        z-index: 1000;
+        flex-direction: column;
+        padding: 2rem;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        overflow-y: auto;
+      }
+
+      .mobile-nav.active {
+        transform: translateX(0);
+      }
+
+      .mobile-nav-close {
+        align-self: flex-end;
+        background: transparent;
+        border: none;
+        font-size: 2rem;
+        cursor: pointer;
+        color: #002863;
+        margin-bottom: 2rem;
+        padding: 0.5rem;
+      }
+
+      .mobile-nav-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .mobile-nav-buttons .buttonNav {
+        font-size: 1.2rem;
+        padding: 1rem;
+        text-align: left;
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 1514px) {
+        .videos {
+          flex-direction: column;
+          align-items: center;
+        }
+        .videoSection {
+          width: 90%;
+          max-width: 500px;
+        }
+        .thumbnail {
+          width: 100%;
+          height: auto;
+        }
+        .videoTitle {
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 1380px) {
+        .ethics {
+          flex-direction: column;
+          align-items: center;
+          gap: 2rem;
+        }
+        .ethics div {
+          margin: auto;
+        }
+        .all-ethics {
+          width: 80%;
+          margin-left: 0;
+        }
+        .ethic-img {
+          margin-left: 0;
+          margin-top: 2rem;
+        }
+      }
+
+      @media (max-width: 1200px) {
+        .ethic-img {
+          margin-left: 8rem;
+        }
+        .all-ethics {
+          margin-left: 6rem;
+        }
+      }
+
+      @media (max-width: 992px) {
+        :root {
+          --headerH: 4rem;
+          --heroH: 6rem;
+          --ethic-img: 15rem;
+        }
+        header {
+          height: 4.5rem;
+        }
+        .logo-img {
+          padding: 1rem 0 0 2rem;
+        }
+        .navs {
+          margin-right: 2rem;
+          gap: 0.5rem;
+        }
+        .buttonNav {
+          font-size: 0.9rem;
+        }
+        .bookBtn {
+          margin: auto;
+          padding: 0.7rem;
+          font-size: 0.8rem;
+        }
+        .hero-title {
+          font-size: 2rem;
+        }
+        .hero-subText {
+          font-size: 1.1rem;
+          text-align: center;
+          padding: 0 1rem;
+        }
+        .videos {
+          gap: 1.5rem;
+          margin: 2rem auto 1rem auto;
+        }
+        .ethics {
+          flex-direction: column;
+          align-items: center;
+        }
+        .all-ethics {
+          width: 80%;
+          margin-left: 0;
+        }
+        .ethic-img {
+          margin-left: 0;
+          margin-top: 2rem;
+        }
+        .hero-section {
+          padding: 0 2rem;
+        }
+        .hero-title.dark-blue {
+          text-align: center;
+        }
+        .hero-title-sub.dark-blue {
+          text-align: center;
+          padding: 0 1rem;
+        }
+        .footer-hero {
+          margin: 0 2rem;
+        }
+        .subText-font {
+          font-size: 1.5rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        :root {
+          --headerH: 3.5rem;
+          --heroH: 5rem;
+          --ethic-img: 12rem;
+        }
+        header {
+          height: 4rem;
+          flex-wrap: wrap;
+        }
+        .logo-img {
+          padding: 0.8rem 0 0 1.5rem;
+          height: calc(var(--headerH) - 1.5rem);
+        }
+        .navs {
+          display: none;
+        }
+        .mobile-menu-toggle {
+          display: block;
+        }
+        .bookBtn {
+          margin: auto 0.5rem auto auto;
+          padding: 0.6rem 0.8rem;
+          font-size: 0.75rem;
+          white-space: nowrap;
+        }
+        .mobile-nav {
+          display: flex;
+        }
+        .title {
+          margin: calc(var(--heroH) / 2) auto 0 auto;
+          padding: 0 2rem;
+        }
+        .hero {
+          height: fit-content;
+          width: 100%;
+        }
+        .hero-title {
+          font-size: 1.5rem;
+          text-align: center;
+        }
+        .hero-subText {
+          font-size: 1rem;
+          text-align: center;
+        }
+        .videos {
+          flex-direction: column;
+          align-items: center;
+          gap: 1.5rem;
+          margin: 2rem 1rem 1rem 1rem;
+        }
+        .videoSection {
+          width: 90%;
+          max-width: 400px;
+        }
+        .thumbnail {
+          width: 100%;
+          height: auto;
+        }
+        .videoTitle {
+          width: 100%;
+        }
+        .main-title {
+          padding: 0 2rem;
+        }
+        .hero-title.dark-blue {
+          font-size: 1.8rem;
+          text-align: center;
+        }
+        .hero-title-sub.dark-blue {
+          font-size: 1.2rem;
+          text-align: center;
+          padding: 0 1rem;
+        }
+        .all-ethics {
+          width: 90%;
+          margin-left: 0;
+        }
+        .ethic-1 .head {
+          font-size: 1.1rem;
+          margin-left: 1.5rem;
+        }
+        .grid-ethics {
+          margin-left: 2rem;
+          grid-template-columns: 1fr;
+        }
+        .ethic-img {
+          width: 90%;
+          max-width: var(--ethic-img);
+          height: auto;
+          margin-left: 0;
+          margin-top: 2rem;
+        }
+        .ethic-img img {
+          width: 100%;
+          height: auto;
+        }
+        .footer-hero {
+          flex-direction: column;
+          margin: 0 1.5rem;
+          gap: 2rem;
+        }
+        .subText-font {
+          font-size: 1.2rem;
+          text-align: center;
+        }
+        .footer .bookBtn {
+          margin: 0 auto;
+        }
+      }
+
+      @media (max-width: 480px) {
+        :root {
+          --headerH: 3rem;
+          --heroH: 4rem;
+        }
+        header {
+          height: 3.5rem;
+        }
+        .logo-img {
+          padding: 0.5rem 0 0 1rem;
+          height: calc(var(--headerH) - 1rem);
+        }
+        .bookBtn {
+          padding: 0.5rem 0.8rem;
+          font-size: 0.7rem;
+          margin-right: auto;
+        }
+        .title {
+          margin: calc(var(--heroH) / 2) auto 0 auto;
+          padding: 0 1rem;
+        }
+        .hero-title {
+          font-size: 1.2rem;
+          text-align: center;
+        }
+        .hero-subText {
+          font-size: 0.9rem;
+          text-align: center;
+        }
+        .hero-title-sub {
+          font-size: 1rem;
+          text-align: center;
+        }
+        .see-all {
+          padding: 0.7rem;
+          font-size: 1rem;
+        }
+        .main-title {
+          padding: 0 1rem;
+        }
+        .hero-title.dark-blue {
+          font-size: 1.4rem;
+          text-align: center;
+        }
+        .hero-title-sub.dark-blue {
+          font-size: 1rem;
+          text-align: center;
+        }
+        .all-ethics {
+          width: 95%;
+          margin-left: 0;
+        }
+        .ethic-1 {
+          padding-bottom: 0.8rem;
+        }
+        .ethic-1 .head {
+          font-size: 1rem;
+          margin-left: 1rem;
+        }
+        .grid-ethics {
+          margin-left: 1rem;
+        }
+        .ethic-img {
+          width: 90%;
+          max-width: var(--ethic-img);
+          height: auto;
+          margin-left: 0;
+          margin-top: 2rem;
+        }
+        .ethic-img img {
+          width: 100%;
+          height: auto;
+        }
+        .big-font {
+          font-size: 1.1rem;
+        }
+        .footer {
+          padding: 1rem;
+        }
+        .footer-hero {
+          flex-direction: column;
+          margin: 0 1rem;
+          gap: 2rem;
+        }
+        .subText-font {
+          font-size: 1rem;
+          text-align: center;
+        }
+        .footer .bookBtn {
+          margin: 0 auto;
+        }
+        .align-left {
+          text-align: center;
+          margin: 1rem auto 0 auto;
+        }
+      }
+
+      @media (max-width: 768px) and (orientation: landscape) {
+        :root {
+          --heroH: 3rem;
+        }
+        .videos {
+          flex-direction: row;
+          overflow-x: auto;
+          padding-bottom: 1rem;
+        }
+        .videoSection {
+          min-width: 250px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">
+        <img
+          src="Logo.png"
+          alt="Uptodd - Baby Brain Development Program"
+          class="logo-img"
+          loading="lazy"
+        />
+      </div>
+      <div class="navs"></div>
+      <button class="mobile-menu-toggle" aria-label="Toggle menu">☰</button>
+      <button class="bookBtn">Book a Free Demo</button>
+      <div class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close" aria-label="Close menu">×</button>
+        <div class="mobile-nav-buttons"></div>
+      </div>
+    </header>
+    <div class="hero">
+      <div class="title">
+        <h1 class="hero-title">
+          The proof in the Play:
+          <span class="hero-title-sub">Watch How Babies Thrive!</span>
+        </h1>
+        <h3 class="hero-subText">
+          Busy Parents, Smart Choice: Invest 10 Mins a day to a Brighter
+          Tomorrow
+        </h3>
+      </div>
+      <div class="videos"></div>
+      <button class="see-all">See all</button>
+    </div>
+    <main>
+      <div class="hero-section">
+        <div class="main-title">
+          <p class="hero-title dark-blue bold-subText">
+            UpTodd Expert Personalized Program -
+          </p>
+          <p class="hero-title dark-blue">Nurtures baby's genius potential</p>
+        </div>
+        <p class="hero-title-sub dark-blue">
+          Holistic Approach of development on complete foundational Pillars -
+          <span class="bold-subText">Just 10 minutes a day</span>
+        </p>
+      </div>
+      <div class="ethics">
+        <div class="all-ethics">
+          <div class="ethic-1 border-ethic">
+            <p class="head">4 Cognitive Pillars</p>
+            <div class="grid-ethics">
+              <p>Linguistic Champion</p>
+              <p>Linguistic Champion</p>
+              <p>Logic Master</p>
+              <p>Logic Master</p>
+            </div>
+          </div>
+          <div class="ethic-1 no-border-ethic">
+            <p class="head">4 Cognitive Pillars</p>
+          </div>
+          <div class="ethic-1 no-border-ethic">
+            <p class="head">4 Physical Pillars</p>
+          </div>
+          <div class="ethic-1 no-border-ethic">
+            <p class="head">4 Moral & Ethic Pillars</p>
+          </div>
+          <div class="ethic-1 no-border-ethic">
+            <p class="head">Intuition & Foresight Development</p>
+          </div>
+        </div>
+        <div class="ethic-img">
+          <img src="ethic-img.png" loading="lazy" alt="Linguistic Champion" />
+        </div>
+      </div>
+      <div class="explore">
+        <button class="bookBtn big-font align-middle">
+          Explore more opportunities
+        </button>
+        <p class="align-middle">
+          Brain stimulating home environment by best on the Planet. We have your
+          back in this journey
+        </p>
+      </div>
+      <div class="footer">
+        <div class="flex-row footer-hero">
+          <div class="flex-column">
+            <p class="hero-title subText-font">
+              Stop overspending on generic and harmful toys without seeing
+              results on baby's development
+            </p>
+            <p class="hero-subText align-left">
+              All-in-one solution at your usual budget—with year-long kits
+              featuring unique, organic materials for personalized brain
+              development
+            </p>
+          </div>
+          <button class="bookBtn btn-auto-w">Explore Programs</button>
+        </div>
+      </div>
+    </main>
+    <script>
+      const navDiv = document.getElementsByClassName("navs")[0];
+      const mobileNavDiv = document.getElementsByClassName("mobile-nav-buttons")[0];
+      const videoDiv = document.getElementsByClassName("videos")[0];
+      const mobileNav = document.getElementById("mobileNav");
+      const mobileMenuToggle = document.getElementsByClassName("mobile-menu-toggle")[0];
+      const mobileNavClose = document.getElementsByClassName("mobile-nav-close")[0];
+
+      function navButton(name, path, isMobile = false) {
+        const btn = document.createElement("button");
+        btn.classList.add("buttonNav");
+        btn.textContent = name;
+        if (window.location.pathname.replace("index.html", "") === path) {
+          btn.classList.toggle("activeNav");
+        }
+        if (isMobile) {
+          btn.addEventListener("click", () => {
+            mobileNav.classList.remove("active");
+            document.body.style.overflow = "";
+          });
+        }
+        return btn;
+      }
+      let navs = {
+        Home: "/",
+        Programs: "/programs",
+        "Success Story": "/story",
+        About: "/about",
+      };
+      for (let nav in navs) {
+        navDiv.appendChild(navButton(nav, navs[nav], false));
+        mobileNavDiv.appendChild(navButton(nav, navs[nav], true));
+      }
+
+      // Mobile menu toggle functionality
+      mobileMenuToggle.addEventListener("click", () => {
+        mobileNav.classList.add("active");
+        document.body.style.overflow = "hidden";
+      });
+
+      mobileNavClose.addEventListener("click", () => {
+        mobileNav.classList.remove("active");
+        document.body.style.overflow = "";
+      });
+
+      // Close mobile menu when clicking outside
+      mobileNav.addEventListener("click", (e) => {
+        if (e.target === mobileNav) {
+          mobileNav.classList.remove("active");
+          document.body.style.overflow = "";
+        }
+      });
+
+      function heroDivs() {
+        const section = document.createElement("div");
+        section.className = "videoSection";
+        const img = document.createElement("img");
+        img.loading = "lazy";
+        img.src =
+          "https://i.ytimg.com/vi/ku6AjmjCcH4/hq720.jpg?sqp=-oaymwFBCNAFEJQDSFryq4qpAzMIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB8AEB-AH-DoACuAiKAgwIABABGCIgYCh_MA8=&rs=AOn4CLDD5VMppaCPWelR8RNcz5EuvMZDmg";
+        section.append(img);
+        img.className = "thumbnail";
+        const title = document.createElement("p");
+        title.innerHTML =
+          "Rishit can observe 300+ fruits & vegetables, Lets see how the does?";
+        section.append(title);
+        title.className = "videoTitle";
+        return section;
+      }
+      for (let i = 0; i < 3; i++) {
+        videoDiv.appendChild(heroDivs());
+      }
+    </script>
+  </body>
+</html>
